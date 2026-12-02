@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gram Panchayat Website</title>
+
+  <style>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 85px; }
+    body {
+      margin: 0;
+      font: 16px/1.5 Arial, sans-serif;
+      color: #25372c;
+      background: #f4f7f3;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 14px 5%;
+      background: white;
+      border-bottom: 1px solid #dfe8df;
+    }
+    .brand { color: #176b45; font-size: 1.2rem; font-weight: bold; text-decoration: none; }
+    nav { display: flex; flex-wrap: wrap; gap: 14px; }
+    nav a { color: #35483c; font-weight: bold; text-decoration: none; }
+    nav a:hover { color: #176b45; }
+    .hero {
+      padding: 65px 8%;
+      color: white;
+      background: linear-gradient(90deg, #104b33ed, #176b45a8),
+        url("https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1800&q=85") center/cover;
+    }
+    .hero h1 { font-size: clamp(2.2rem, 5vw, 3.8rem); line-height: 1.1; }
+    .hero p { max-width: 650px; }
+    .wrap { max-width: 1150px; margin: 38px auto; padding: 0 20px; }
+    .section-title { color: #176b45; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .card, .panel {
+      padding: 18px;
+      border: 1px solid #dfe8df;
+      border-radius: 9px;
+      background: white;
+    }
+    .card h3 { margin-top: 5px; }
+    .muted { color: #68766d; }
+    .people { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .person { text-align: center; }
+    .avatar { font-size: 2rem; }
+    .badge { color: #176b45; font-weight: bold; }
+    .notice { border-left: 4px solid #f2b544; }
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .full { grid-column: 1 / -1; }
+    input, select, textarea {
+      width: 100%;
+      padding: 11px;
+      border: 1px solid #c8d5ca;
+      border-radius: 5px;
+      font: inherit;
+    }
+    textarea { min-height: 90px; }
+    button, .button {
+      display: inline-block;
+      padding: 11px 16px;
+      border: 0;
+      border-radius: 5px;
+      background: #176b45;
+      color: white;
+      font: inherit;
+      font-weight: bold;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    button:hover, .button:hover { background: #104b33; }
+    .gold { background: #f2b544; color: #25372c; }
+    .status { color: #176b45; font-weight: bold; }
+    .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .gallery img { width: 100%; height: 190px; object-fit: cover; border-radius: 8px; }
+    .hidden { display: none; }
+    .admin-item { padding: 12px 0; border-bottom: 1px solid #dfe8df; }
+    footer { padding: 22px; background: #104b33; color: white; text-align: center; }
+    @media (max-width: 750px) {
+      .grid, .two { grid-template-columns: repeat(2, 1fr); }
+      .people { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 550px) {
+      header { justify-content: center; }
+      .grid, .two, .form-grid, .gallery { grid-template-columns: 1fr; }
+      .people { grid-template-columns: repeat(2, 1fr); }
+      .full { grid-column: auto; }
+    }
+  </style>
+</head>
+
+<body>
+<header>
+  <a class="brand" href="#home">🏛️ Village Connect</a>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#schemes">Schemes</a>
+    <a href="#notices">Notices</a>
+    <a href="#services">Services</a>
+    <a href="#contact">Contact / Gallery</a>
+    <a href="#account">Login</a>
+    <a id="admin-link" class="hidden" href="#admin">Admin</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <p>WELCOME TO OUR VILLAGE</p>
+    <h1>Gram Panchayat<br>Village Connect</h1>
+    <p>Find village notices, learn about schemes, request certificates, and share concerns with the Panchayat.</p>
+    <a class="button gold" href="#services">Village Services</a>
+  </section>
+
+  <section class="wrap">
+    <h2 class="section-title">About Our Village</h2>
+    <div class="grid">
+      <article class="card">
+        <h3>🏡 Our Village</h3>
+        <p>Our village works together for better facilities, education, health, and a clean environment. Replace this text with your village details.</p>
+      </article>
+      <article class="card">
+        <h3>📍 Panchayat Office</h3>
+        <p><b>Location:</b> Main Road, Your Village</p>
+        <p><b>Office hours:</b> Monday–Friday, 9:30 AM–5:00 PM</p>
+      </article>
+      <article class="card">
+        <h3>📢 Latest Updates</h3>
+        <p>Check this website for Gram Sabha meetings, public notices, and village updates.</p>
+        <a href="#notices">View notices</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <h2 class="section-title">President and Members</h2>
+    <div class="people">
+      <article class="card person"><div class="avatar">👩‍💼</div><h3>President Name</h3><p>Panchayat President</p></article>
+      <article class="card person"><div class="avatar">👨‍💼</div><h3>Member Name</h3><p>Ward 1 Member</p></article>
+      <article class="card person"><div class="avatar">👩‍💼</div><h3>Member Name</h3><p>Ward 2 Member</p></article>
+      <article class="card person"><div class="avatar">👨‍💼</div><h3>Member Name</h3><p>Ward 3 Member</p></article>
+    </div>
+  </section>
+
+  <section class="wrap" id="schemes">
+    <h2 class="section-title">Government Schemes</h2>
+    <p class="muted">Sample information for a project demonstration. Check official sources for current rules.</p>
+    <div id="scheme-list" class="grid"></div>
+  </section>
+
+  <section class="wrap" id="notices">
+    <h2 class="section-title">Notices and Announcements</h2>
+    <div id="notice-list" class="grid"></div>
+  </section>
+
+  <section class="wrap" id="services">
+    <h2 class="section-title">Certificate Request and Complaint Box</h2>
+    <p class="muted">Login or register before submitting a request or complaint.</p>
+
+    <div class="two">
+      <form class="panel" onsubmit="submitCertificate(event)">
+        <h3>📄 Request a Certificate</h3>
+        <div class="form-grid">
+          <label class="field">Certificate type
+            <select id="cert-type" required>
+              <option value="">Choose one</option>
+              <option>Residence Certificate</option>
+              <option>Income Certificate</option>
+              <option>Community Certificate</option>
+              <option>Other</option>
+            </select>
+          </label>
+          <label class="field">Applicant name
+            <input id="cert-name" required>
+          </label>
+          <label class="field full">Address
+            <input id="cert-address" required>
+          </label>
+          <label class="field full">Upload ID proof
+            <input id="id-proof" type="file" accept=".jpg,.jpeg,.png,.pdf" required>
+          </label>
+        </div>
+        <p class="muted">Demo only: the selected file is not uploaded to a server.</p>
+        <button>Submit Request</button>
+        <p id="cert-message" class="status"></p>
+      </form>
+
+      <form class="panel" onsubmit="submitComplaint(event)">
+        <h3>🗣️ Submit a Complaint</h3>
+        <label class="field">Subject
+          <input id="complaint-title" placeholder="Street light not working" required>
+        </label><br>
+        <label class="field">Details
+          <textarea id="complaint-detail" required></textarea>
+        </label><br>
+        <label class="field">Location or ward
+          <input id="complaint-location" required>
+        </label><br>
+        <button>Submit Complaint</button>
+        <p id="complaint-message" class="status"></p>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h3>🔎 Track Complaint Status</h3>
+      <input id="track-id" placeholder="Enter complaint ID, e.g. CMP-123456">
+      <br><br>
+      <button onclick="trackComplaint()">Track</button>
+      <p id="track-result" class="status"></p>
+    </div>
+  </section>
+
+  <section class="wrap" id="account">
+    <h2 class="section-title">Villager Login / Register</h2>
+    <div class="two">
+      <form class="panel" onsubmit="login(event)">
+        <h3>Login</h3>
+        <label class="field">Email<input id="login-email" type="email" required></label><br>
+        <label class="field">Password<input id="login-password" type="password" required></label><br>
+        <button>Login</button>
+        <p id="login-message" class="status"></p>
+        <p class="muted">Demo admin: admin@village.in / admin123</p>
+      </form>
+
+      <form class="panel" onsubmit="register(event)">
+        <h3>Villager Register</h3>
+        <label class="field">Full name<input id="reg-name" required></label><br>
+        <label class="field">Email<input id="reg-email" type="email" required></label><br>
+        <label class="field">Password<input id="reg-password" type="password" required></label><br>
+        <button>Create Account</button>
+        <p id="reg-message" class="status"></p>
+      </form>
+    </div>
+    <div class="panel">
+      <span id="current-user">Not logged in</span>
+      <button onclick="logout()">Logout</button>
+    </div>
+  </section>
+
+  <section class="wrap hidden" id="admin">
+    <h2 class="section-title">Admin Panel</h2>
+    <div class="two">
+      <form class="panel" onsubmit="addNotice(event)">
+        <h3>Post a Notice</h3>
+        <label class="field">Title<input id="new-notice-title" required></label><br>
+        <label class="field">Date<input id="new-notice-date" type="date" required></label><br>
+        <label class="field">Details<textarea id="new-notice-detail" required></textarea></label><br>
+        <button>Publish Notice</button>
+      </form>
+
+      <form class="panel" onsubmit="addScheme(event)">
+        <h3>Add a Scheme</h3>
+        <label class="field">Scheme name<input id="new-scheme-title" required></label><br>
+        <label class="field">Eligibility<textarea id="new-scheme-eligibility" required></textarea></label><br>
+        <label class="field">How to apply<textarea id="new-scheme-apply" required></textarea></label><br>
+        <button>Add Scheme</button>
+      </form>
+    </div>
+    <div class="two">
+      <div class="panel"><h3>Certificate Requests</h3><div id="admin-certificates"></div></div>
+      <div class="panel"><h3>Complaints</h3><div id="admin-complaints"></div></div>
+    </div>
+  </section>
+
+  <section class="wrap" id="contact">
+    <h2 class="section-title">Contact and Village Gallery</h2>
+    <div class="grid">
+      <article class="card">
+        <h3>📞 Panchayat Office</h3>
+        <p><b>Phone:</b> +91 98765 43210</p>
+        <p><b>Email:</b> panchayat@example.in</p>
+        <p><b>Address:</b> Main Road, Your Village, Tamil Nadu</p>
+        <p class="muted">Replace these sample details with your own.</p>
+      </article>
+      <article class="card"><h3>Office Hours</h3><p>Monday to Friday</p><p>9:30 AM – 5:00 PM</p></article>
+      <article class="card"><h3>Useful Links</h3><p><a href="#schemes">Schemes</a></p><p><a href="#notices">Notices</a></p><p><a href="#services">Services</a></p></article>
+    </div>
+    <h3>Village Gallery</h3>
+    <div class="gallery">
+      <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=800&q=80" alt="Village fields">
+      <img src="https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=800&q=80" alt="Countryside">
+      <img src="https://images.unsplash.com/photo-1495107334309-fcf20504a5ab?auto=format&fit=crop&w=800&q=80" alt="Rural landscape">
+    </div>
+  </section>
+</main>
+
+<footer>© 2026 Gram Panchayat Website</footer>
+
+<script>
+  const ADMIN_EMAIL = "admin@village.in";
+  const ADMIN_PASSWORD = "admin123";
+
+  let schemes = JSON.parse(localStorage.getItem("schemes") || "null") || [
+    {
+      title: "Rural Housing Scheme (Sample)",
+      eligibility: "Sample details: eligible households without a permanent home. Verify current rules officially.",
+      apply: "Contact the Panchayat office and submit the required documents."
+    },
+    {
+      title: "Rural Employment Scheme (Sample)",
+      eligibility: "Sample details: adults in rural households seeking employment. Verify current eligibility officially.",
+      apply: "Ask the Panchayat office about registration and application steps."
+    }
+  ];
+
+  let notices = JSON.parse(localStorage.getItem("notices") || "null") || [
+    { title: "Gram Sabha Meeting", date: "2026-12-15", detail: "All residents are invited to the Panchayat office." },
+    { title: "Property Tax Reminder", date: "2026-12-20", detail: "Check your property tax dues with the Panchayat office." }
+  ];
+
+  let users = JSON.parse(localStorage.getItem("users") || "[]");
+  let certificates = JSON.parse(localStorage.getItem("certificates") || "[]");
+  let complaints = JSON.parse(localStorage.getItem("complaints") || "[]");
+  let currentUser = JSON.parse(localStorage.getItem("currentUser") || "null");
+
+  function saveData() {
+    localStorage.setItem("schemes", JSON.stringify(schemes));
+    localStorage.setItem("notices", JSON.stringify(notices));
+    localStorage.setItem("users", JSON.stringify(users));
+    localStorage.setItem("certificates", JSON.stringify(certificates));
+    localStorage.setItem("complaints", JSON.stringify(complaints));
+  }
+
+  function display() {
+    document.getElementById("scheme-list").innerHTML = schemes.map(s =>
+      '<article class="card"><span class="badge">Scheme</span><h3>' + s.title +
+      '</h3><p><b>Eligibility:</b> ' + s.eligibility +
+      '</p><p><b>How to apply:</b> ' + s.apply + '</p></article>'
+    ).join("");
+
+    document.getElementById("notice-list").innerHTML = notices.map(n =>
+      '<article class="card notice"><span class="badge">Notice</span><h3>' +
+      n.title + '</h3><p>' + n.date + '</p><p>' + n.detail + '</p></article>'
+    ).join("");
+
+    document.getElementById("current-user").textContent =
+      currentUser ? "Logged in: " + currentUser.name : "Not logged in";
+
+    const isAdmin = currentUser && currentUser.role === "admin";
+    document.getElementById("admin").classList.toggle("hidden", !isAdmin);
+    document.getElementById("admin-link").classList.toggle("hidden", !isAdmin);
+    showAdminItems();
+  }
+
+  function register(event) {
+    event.preventDefault();
+    const email = document.getElementById("reg-email").value.toLowerCase();
+    if (users.some(user => user.email === email)) {
+      document.getElementById("reg-message").textContent = "Email already registered.";
+      return;
+    }
+    users.push({
+      name: document.getElementById("reg-name").value,
+      email,
+      password: document.getElementById("reg-password").value,
+      role: "villager"
+    });
+    saveData();
+    document.getElementById("reg-message").textContent = "Registered. You can now log in.";
+    event.target.reset();
+  }
+
+  function login(event) {
+    event.preventDefault();
+    const email = document.getElementById("login-email").value.toLowerCase();
+    const password = document.getElementById("login-password").value;
+
+    if (email === ADMIN_EMAIL && password === ADMIN_PASSWORD) {
+      currentUser = { name: "Panchayat Admin", role: "admin" };
+    } else {
+      const user = users.find(u => u.email === email && u.password === password);
+      if (!user) {
+        document.getElementById("login-message").textContent = "Email or password is incorrect.";
+        return;
+      }
+      currentUser = { name: user.name, role: "villager" };
+    }
+
+    localStorage.setItem("currentUser", JSON.stringify(currentUser));
+    document.getElementById("login-message").textContent = "Login successful.";
+    display();
+  }
+
+  function logout() {
+    currentUser = null;
+    localStorage.removeItem("currentUser");
+    display();
+  }
+
+  function submitCertificate(event) {
+    event.preventDefault();
+    if (!currentUser) {
+      alert("Please login first.");
+      location.hash = "#account";
+      return;
+    }
+
+    const file = document.getElementById("id-proof").files[0];
+    const id = "CERT-" + Date.now().toString().slice(-6);
+    certificates.push({
+      id,
+      name: document.getElementById("cert-name").value,
+      type: document.getElementById("cert-type").value,
+      address: document.getElementById("cert-address").value,
+      file: file ? file.name : "",
+      status: "Pending"
+    });
+    saveData();
+    document.getElementById("cert-message").textContent = "Request submitted. ID: " + id;
+    event.target.reset();
+    showAdminItems();
+  }
+
+  function submitComplaint(event) {
+    event.preventDefault();
+    if (!currentUser) {
+      alert("Please login first.");
+      location.hash = "#account";
+      return;
+    }
+
+    const id = "CMP-" + Date.now().toString().slice(-6);
+    complaints.push({
+      id,
+      title: document.getElementById("complaint-title").value,
+      detail: document.getElementById("complaint-detail").value,
+      location: document.getElementById("complaint-location").value,
+      status: "Received"
+    });
+    saveData();
+    document.getElementById("complaint-message").textContent = "Complaint submitted. Tracking ID: " + id;
+    event.target.reset();
+    showAdminItems();
+  }
+
+  function trackComplaint() {
+    const id = document.getElementById("track-id").value.trim().toUpperCase();
+    const item = complaints.find(c => c.id === id);
+    document.getElementById("track-result").textContent = item
+      ? item.id + " — " + item.status + ": " + item.title
+      : "Complaint ID not found.";
+  }
+
+  function addNotice(event) {
+    event.preventDefault();
+    notices.unshift({
+      title: document.getElementById("new-notice-title").value,
+      date: document.getElementById("new-notice-date").value,
+      detail: document.getElementById("new-notice-detail").value
+    });
+    saveData();
+    event.target.reset();
+    display();
+  }
+
+  function addScheme(event) {
+    event.preventDefault();
+    schemes.unshift({
+      title: document.getElementById("new-scheme-title").value,
+      eligibility: document.getElementById("new-scheme-eligibility").value,
+      apply: document.getElementById("new-scheme-apply").value
+    });
+    saveData();
+    event.target.reset();
+    display();
+  }
+
+  function showAdminItems() {
+    const certBox = document.getElementById("admin-certificates");
+    const complaintBox = document.getElementById("admin-complaints");
+    if (!certBox || !complaintBox) return;
+
+    certBox.innerHTML = certificates.map((c, i) =>
+      '<div class="admin-item"><b>' + c.type + '</b> — ' + c.name +
+      '<p>ID: ' + c.id + ' | Proof: ' + c.file + ' | Status: ' + c.status + '</p>' +
+      '<button onclick="setCertificate(' + i + ',\\'Approved\\')">Approve</button> ' +
+      '<button onclick="setCertificate(' + i + ',\\'Rejected\\')">Reject</button></div>'
+    ).join("") || "No certificate requests.";
+
+    complaintBox.innerHTML = complaints.map((c, i) =>
+      '<div class="admin-item"><b>' + c.title + '</b><p>' + c.id + ' | ' +
+      c.location + ' | ' + c.status + '</p><p>' + c.detail + '</p>' +
+      '<select onchange="setComplaint(' + i + ', this.value)">' +
+      '<option>Received</option><option>In Progress</option><option>Resolved</option>' +
+      '</select></div>'
+    ).join("") || "No complaints.";
+  }
+
+  function setCertificate(index, status) {
+    certificates[index].status = status;
+    saveData();
+    showAdminItems();
+  }
+
+  function setComplaint(index, status) {
+    complaints[index].status = status;
+    saveData();
+    showAdminItems();
+  }
+
+  display();
+</script>
+</body>
+</html>
